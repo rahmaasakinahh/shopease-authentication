@@ -1,0 +1,10 @@
+<?= $this->extend('layouts/shop') ?><?= $this->section('content') ?>
+<?php $input=session()->getFlashdata('auth_input')??[]; ?>
+<div class="auth-grid"><div class="auth-art"><img src="<?= base_url('assets/products/hero.svg') ?>" alt="Koleksi pastel ShopEase"><span>EVERYDAY COLLECTION / 01</span></div><div class="auth-content"><span class="tiny">SHOP EASE / ACCOUNT</span><h1><?= $register?'Buat akun':'Selamat datang.' ?></h1><p><?= $register?'Daftar untuk menyimpan pesanan dan alamat.':'Masuk untuk melanjutkan belanja.' ?></p>
+<form class="form" method="post" action="<?= url_to($register?'register.submit':'login.submit') ?>"><?= csrf_field() ?>
+<?php if($register): ?><label>Nama<input name="name" autocomplete="name" value="<?= esc($input['name']??'','attr') ?>" required></label><?php endif ?>
+<label>Email<input type="email" name="email" value="<?= esc($input['email']??'','attr') ?>" autocomplete="email" required></label>
+<?php if($register): ?><label>Nomor telepon<input type="tel" name="phone" autocomplete="tel" placeholder="08xxxxxxxxxx" value="<?= esc($input['phone']??'','attr') ?>" required></label><?php endif ?>
+<?= view('partials/password',['label'=>'Password','field'=>'password','auto'=>$register?'new-password':'current-password','meter'=>$register],['saveData'=>false]) ?>
+<?php if($register): ?><?= view('partials/password',['label'=>'Konfirmasi password','field'=>'confirm','auto'=>'new-password','meter'=>false],['saveData'=>false]) ?><label class="check-line"><input type="checkbox" name="agree" value="1" required <?= !empty($input['agree'])?'checked':'' ?>>Saya setuju membuat akun ShopEase.</label><?php else: ?><label class="check-line"><input type="checkbox" name="remember" value="1" <?= !empty($input['remember'])?'checked':'' ?>> Ingat saya selama 30 hari</label><small class="auth-note">Gunakan hanya pada perangkat pribadi.</small><?php endif ?>
+<button class="btn dark"><?= $register?'Daftar':'Masuk' ?> ↗</button></form><p><?= $register?'Sudah punya akun?':'Belum punya akun?' ?> <a class="text-link" href="<?= url_to($register?'login':'register') ?>"><?= $register?'Masuk':'Daftar' ?></a></p></div></div><?= $this->endSection() ?>

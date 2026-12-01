@@ -1,0 +1,1 @@
+<?= $this->extend('layouts/shop') ?><?= $this->section('content') ?><div class="empty error-page"><span>403</span><h1>Akses ditolak</h1><p>Role akun ini tidak memiliki izin membuka halaman tersebut.</p><a class="btn dark" href="<?= url_to('home') ?>">Kembali ke beranda</a></div><?= $this->endSection() ?>

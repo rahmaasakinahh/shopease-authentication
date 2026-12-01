@@ -1,0 +1,1 @@
+<?= $this->extend('layouts/shop') ?><?= $this->section('content') ?><div class="empty error-page"><span>404</span><h1>Halaman tidak ditemukan</h1><p>Alamat atau data yang diminta tidak tersedia.</p><a class="btn dark" href="<?= url_to('home') ?>">Kembali ke beranda</a></div><?= $this->endSection() ?>

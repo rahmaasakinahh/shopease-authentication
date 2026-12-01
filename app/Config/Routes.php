@@ -1,0 +1,63 @@
+<?php
+$routes->setAutoRoute(false);
+$routes->set404Override('App\Controllers\Pages::missing');
+$routes->get('/', 'Pages::home', ['as'=>'home']);
+$routes->get('about', 'Pages::about', ['as'=>'about']);
+$routes->get('contact', 'Pages::contact', ['as'=>'contact']);
+$routes->post('contact', 'Pages::send', ['as'=>'contact.send']);
+$routes->get('catalog', 'Catalog::index', ['as'=>'catalog']);
+$routes->get('product/(:segment)', 'Catalog::show/$1', ['as'=>'product']);
+$routes->get('login', 'Auth::login', ['as'=>'login','filter'=>'guest']);
+$routes->post('login', 'Auth::authenticate', ['as'=>'login.submit','filter'=>'guest']);
+$routes->get('register', 'Auth::register', ['as'=>'register','filter'=>'guest']);
+$routes->post('register', 'Auth::signup', ['as'=>'register.submit','filter'=>'guest']);
+$routes->post('logout', 'Auth::logout', ['as'=>'logout','filter'=>'role']);
+$routes->group('account',['filter'=>'role'],static function($r){
+    $r->get('/', 'Account::index',['as'=>'account']);
+    $r->post('profile','Account::profile',['as'=>'account.profile']);
+    $r->post('password','Account::password',['as'=>'account.password']);
+    $r->post('devices/(:num)/remove','Account::removeDevice/$1',['as'=>'account.device.remove']);
+    $r->post('revoke','Account::revoke',['as'=>'account.revoke']);
+});
+$routes->get('receipt/(:num)', 'Orders::receipt/$1', ['as'=>'receipt','filter'=>'role:customer,admin']);
+$routes->group('', ['filter'=>'role:customer'], static function ($r) {
+    $r->get('cart','Cart::index',['as'=>'cart']);
+    $r->post('cart/add/(:num)','Cart::add/$1',['as'=>'cart.add']);
+    $r->post('cart/update/(:num)','Cart::update/$1',['as'=>'cart.update']);
+    $r->post('cart/remove/(:num)','Cart::remove/$1',['as'=>'cart.remove']);
+    $r->get('checkout','Checkout::index',['as'=>'checkout']);
+    $r->post('addresses','Checkout::address',['as'=>'address.add']);
+    $r->post('checkout','Checkout::purchase',['as'=>'checkout.submit']);
+    $r->get('orders','Orders::index',['as'=>'orders']);
+    $r->get('orders/(:segment)','Orders::show/$1',['as'=>'order']);
+    $r->post('orders/(:segment)/payment','Orders::pay/$1',['as'=>'order.pay']);
+    $r->post('orders/(:segment)/cancel','Orders::cancel/$1',['as'=>'order.cancel']);
+    $r->post('orders/(:segment)/received','Orders::received/$1',['as'=>'order.received']);
+});
+$routes->group('panel', ['namespace'=>'App\Controllers\Panel','filter'=>'role:admin,operator'], static function ($r) {
+    $r->get('/', 'Dashboard::index',['as'=>'panel']);
+    $r->get('orders','Fulfillment::index',['as'=>'panel.orders']);
+    $r->get('orders/(:num)','Fulfillment::show/$1',['as'=>'panel.order']);
+    $r->post('orders/(:num)/ship','Fulfillment::ship/$1',['as'=>'panel.ship']);
+    $r->post('orders/(:num)/complete','Fulfillment::complete/$1',['as'=>'panel.complete']);
+});
+$routes->group('panel', ['namespace'=>'App\Controllers\Panel','filter'=>'role:admin'], static function ($r) {
+    $r->get('products','Inventory::index',['as'=>'panel.products']);
+    $r->get('products/new','Inventory::form',['as'=>'panel.product.new']);
+    $r->get('products/(:num)','Inventory::form/$1',['as'=>'panel.product.edit']);
+    $r->post('products/save','Inventory::save',['as'=>'panel.product.save']);
+    $r->post('products/(:num)/delete','Inventory::delete/$1',['as'=>'panel.product.delete']);
+    $r->get('categories','Inventory::categories',['as'=>'panel.categories']);
+    $r->post('categories/save','Inventory::saveCategory',['as'=>'panel.category.save']);
+    $r->post('categories/(:num)/delete','Inventory::deleteCategory/$1',['as'=>'panel.category.delete']);
+    $r->get('payments','Payments::index',['as'=>'panel.payments']);
+    $r->post('payments/(:num)','Payments::review/$1',['as'=>'panel.payment.review']);
+    $r->post('orders/(:num)/cancel','Payments::cancel/$1',['as'=>'panel.cancel']);
+    $r->get('reports','Dashboard::reports',['as'=>'panel.reports']);
+    $r->get('reports/csv','Dashboard::csv',['as'=>'panel.csv']);
+    $r->get('users','Users::index',['as'=>'panel.users']);
+    $r->post('users/(:num)/update','Users::update/$1',['as'=>'panel.users.update']);
+    $r->post('users/(:num)/revoke','Users::revoke/$1',['as'=>'panel.users.revoke']);
+    $r->get('login-activity','Users::activity',['as'=>'panel.activity']);
+    $r->get('messages','Dashboard::messages',['as'=>'panel.messages']);
+});
