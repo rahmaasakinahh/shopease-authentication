@@ -548,4 +548,3 @@ Identitas visual tetap konsisten antara halaman toko dan dashboard administrasi.
 - Aplikasi tidak terintegrasi dengan payment gateway maupun API layanan pengiriman.
 - Akun demo hanya digunakan pada lingkungan pengembangan lokal.
 - Penggunaan pada lingkungan production memerlukan konfigurasi HTTPS, pembaruan keamanan, serta pengujian tambahan.
-
