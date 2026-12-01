@@ -549,11 +549,3 @@ Identitas visual tetap konsisten antara halaman toko dan dashboard administrasi.
 - Akun demo hanya digunakan pada lingkungan pengembangan lokal.
 - Penggunaan pada lingkungan production memerlukan konfigurasi HTTPS, pembaruan keamanan, serta pengujian tambahan.
 
-## **Author**
----
-
-**Rahma Sakinah**
-
-NRP: 5025241222
-
-Informatika — Institut Teknologi Sepuluh Nopember
